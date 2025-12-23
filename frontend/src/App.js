@@ -4,57 +4,83 @@ import "./App.css";
 
 function App() {
   const [file, setFile] = useState(null);
+  const [preview, setPreview] = useState(null);
   const [result, setResult] = useState(null);
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = async () => {
-    if (!file) {
-      setError("Please select an image file.");
+  const handleFileChange = (e) => {
+    const selected = e.target.files[0];
+    if (!selected) return;
+
+    if (!selected.type.startsWith("image/")) {
+      setError("Please upload a valid image file.");
       return;
     }
 
-    setError("");
+    setFile(selected);
+    setPreview(URL.createObjectURL(selected));
     setResult(null);
+    setError("");
+  };
+
+  const handlePredict = async () => {
+    if (!file) return;
+
     setLoading(true);
+    setResult(null);
+    setError("");
+
     try {
       const res = await predictImage(file);
       setResult(res);
     } catch (err) {
-      const message =
-        err?.response?.data?.error ||
-        err?.message ||
-        "Prediction failed. Please try again.";
-      setError(message);
-    } finally {
-      setLoading(false);
+      setError("Prediction failed. Try again.");
     }
+
+    setLoading(false);
+  };
+
+  const handleReset = () => {
+    setFile(null);
+    setPreview(null);
+    setResult(null);
+    setError("");
   };
 
   return (
     <div className="container">
       <h1>Deepfake Image Detector</h1>
 
-      <input
-        type="file"
-        accept="image/*"
-        onChange={(e) => {
-          setFile(e.target.files[0]);
-          setError("");
-          setResult(null);
-        }}
-      />
+      {!file && (
+        <input type="file" accept="image/*" onChange={handleFileChange} />
+      )}
 
-      <button onClick={handleSubmit} disabled={loading}>
+      {preview && (
+        <div className="preview">
+          <img src={preview} alt="Preview" />
+        </div>
+      )}
+
+      <button onClick={handlePredict} disabled={!file || loading}>
         {loading ? "Analyzing..." : "Predict"}
       </button>
 
-      {error && <p className="error">{error}</p>}
+      {loading && <div className="spinner"></div>}
+
       {result && (
-        <div className="result">
-          <h2>Prediction: {result.prediction}</h2>
+        <div className={`result ${result.prediction.toLowerCase()}`}>
+          <h2>{result.prediction}</h2>
           <p>Confidence: {result.confidence}%</p>
         </div>
+      )}
+
+      {error && <p className="error">{error}</p>}
+
+      {file && !loading && (
+        <button className="reset" onClick={handleReset}>
+          Try another image
+        </button>
       )}
     </div>
   );

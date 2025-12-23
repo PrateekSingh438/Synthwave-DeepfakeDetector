@@ -53,16 +53,30 @@ input[type="file"] {
 
 /* ===== Buttons ===== */
 button {
-  padding: 10px 20px;
-  font-size: 16px;
-  border-radius: 8px;
+  background-image: linear-gradient(
+    to right,
+    #16a085 0%,
+    #f4d03f 51%,
+    #16a085 100%
+  );
   border: none;
-  cursor: pointer;
-  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  outline: none;
+  margin: 10px;
+  padding: 15px 45px;
+  text-align: center;
+  text-transform: uppercase;
+  transition: 0.5s;
+  background-size: 200% auto;
   color: white;
-  margin-top: 10px;
+  box-shadow: 0 0 20px #eee;
+  border-radius: 10px;
+  display: block;
 }
-
+button:hover {
+  background-position: right center;
+  color: #fff;
+  text-decoration: none;
+}
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;

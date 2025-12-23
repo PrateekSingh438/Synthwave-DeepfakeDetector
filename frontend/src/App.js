@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { predictImage } from "./api";
 import "./App.css";
 
@@ -8,6 +8,7 @@ function App() {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const fileInputRef = useRef(null);
 
   const handleFileChange = (e) => {
     const selected = e.target.files[0];
@@ -46,6 +47,12 @@ function App() {
     setPreview(null);
     setResult(null);
     setError("");
+
+    setTimeout(() => {
+      if (fileInputRef.current) {
+        fileInputRef.current.click();
+      }
+    }, 0);
   };
 
   return (
@@ -53,7 +60,12 @@ function App() {
       <h1>Deepfake Image Detector</h1>
 
       {!file && (
-        <input type="file" accept="image/*" onChange={handleFileChange} />
+        <input
+          type="file"
+          accept="image/*"
+          ref={fileInputRef}
+          onChange={handleFileChange}
+        />
       )}
 
       {preview && (

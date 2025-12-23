@@ -1,0 +1,41 @@
+# ===== Python =====
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+env/
+tfenv/
+
+# ===== TensorFlow =====
+*.log
+*.ckpt
+*.pbtxt
+
+# ===== Flask =====
+instance/
+uploads/
+
+# ===== Node / React =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== React build =====
+build/
+dist/
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== IDE =====
+.vscode/
+.idea/
+
+# ===== Model weights (OPTIONAL) =====
+# Uncomment if model is too large
+# backend/model/*.keras
+# backend/model/*.h5

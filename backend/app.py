@@ -97,9 +97,11 @@ def generate_gradcam(img_path, out_path):
 
 
     original = cv2.imread(img_path)
-    original = cv2.resize(original, (224,224))
+    h, w, _ = original.shape
 
+    heatmap = cv2.resize(heatmap, (w, h))
     overlay = cv2.addWeighted(original, 0.6, heatmap, 0.4, 0)
+
     cv2.imwrite(out_path, overlay)
 
     return img_array

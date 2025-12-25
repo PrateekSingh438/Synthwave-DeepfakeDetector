@@ -1,6 +1,7 @@
 import React, { useState, useRef } from "react";
 import { predictImage } from "./api";
 import "./App.css";
+import { useDropzone } from "react-dropzone";
 
 function App() {
   const [file, setFile] = useState(null);
@@ -9,6 +10,20 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const fileInputRef = useRef(null);
+  const onDrop = (acceptedFiles) => {
+    const selected = acceptedFiles[0];
+    if (!selected) return;
+
+    setFile(selected);
+    setPreview(URL.createObjectURL(selected));
+    setResult(null);
+    setError("");
+  };
+
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    accept: { "image/*": [] },
+    onDrop,
+  });
 
   const handleFileChange = (e) => {
     const selected = e.target.files[0];
@@ -59,14 +74,17 @@ function App() {
     <div className="container">
       <h1>Deepfake Image Detector</h1>
 
-      {!file && (
-        <input
-          type="file"
-          accept="image/*"
-          ref={fileInputRef}
-          onChange={handleFileChange}
-        />
-      )}
+      <div
+        {...getRootProps()}
+        className={`dropzone ${isDragActive ? "active" : ""}`}
+      >
+        <input {...getInputProps()} />
+        <p>
+          {isDragActive
+            ? "Drop the image here..."
+            : "Drag & drop image here or click to upload"}
+        </p>
+      </div>
 
       {preview && (
         <div className="preview">

@@ -81,10 +81,24 @@ function App() {
       {loading && <div className="spinner"></div>}
 
       {result && (
-        <div className={`result ${result.prediction.toLowerCase()}`}>
-          <h2>{result.prediction}</h2>
-          <p>Confidence: {result.confidence}%</p>
-        </div>
+        <>
+          <div className={`result ${result.prediction.toLowerCase()}`}>
+            <h2>{result.prediction}</h2>
+            <p>Confidence: {result.confidence}%</p>
+          </div>
+
+          <h3>Model Attention (Grad-CAM)</h3>
+          <img
+            src={`http://localhost:5000${result.heatmap_url}`}
+            alt="Grad-CAM Heatmap"
+            style={{
+              width: "100%",
+              marginTop: "10px",
+              borderRadius: "8px",
+              border: "1px solid #ccc",
+            }}
+          />
+        </>
       )}
 
       {error && <p className="error">{error}</p>}

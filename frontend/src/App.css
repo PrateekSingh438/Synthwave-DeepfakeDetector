@@ -151,3 +151,49 @@ button:disabled {
   border-color: #4ade80;
   background: rgba(74, 222, 128, 0.15);
 }
+
+.legend {
+  margin-top: 12px;
+}
+
+.legend-bar {
+  height: 20px;
+  width: 100%;
+  border-radius: 6px;
+  background: linear-gradient(
+    to right,
+    #440154,
+    /* dark purple (low) */ #3b528b,
+    #21918c,
+    #5ec962,
+    #fde725,
+     #ff2a00 /* yellow (high) */
+  );
+}
+
+.legend-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-top: 4px;
+  color: white;
+}
+
+.explain-box {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  font-size: 14px;
+  line-height: 1.5;
+  color: white;
+  text-align: left;
+}
+
+.explain-box ul {
+  padding-left: 18px;
+}
+
+.explain-box li {
+  margin-bottom: 6px;
+}

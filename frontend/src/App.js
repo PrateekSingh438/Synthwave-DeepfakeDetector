@@ -20,9 +20,11 @@ function App() {
     setError("");
   };
 
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+  const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
     accept: { "image/*": [] },
     onDrop,
+    noClick: true,
+    noKeyboard: true,
   });
 
   const handleFileChange = (e) => {
@@ -56,7 +58,6 @@ function App() {
 
     setLoading(false);
   };
-
   const handleReset = () => {
     setFile(null);
     setPreview(null);
@@ -64,10 +65,8 @@ function App() {
     setError("");
 
     setTimeout(() => {
-      if (fileInputRef.current) {
-        fileInputRef.current.click();
-      }
-    }, 0);
+      open();
+    }, 100);
   };
 
   return (
@@ -77,11 +76,13 @@ function App() {
       <div
         {...getRootProps()}
         className={`dropzone ${isDragActive ? "active" : ""}`}
+        style={{ display: file || loading ? "none" : "block" }}
+        onClick={open}
       >
         <input {...getInputProps()} />
         <p>
           {isDragActive
-            ? "Drop the image here..."
+            ? "Drop the image here…"
             : "Drag & drop image here or click to upload"}
         </p>
       </div>
@@ -116,6 +117,33 @@ function App() {
               border: "1px solid #ccc",
             }}
           />
+          <div className="legend">
+            <div className="legend-bar"></div>
+            <div className="legend-labels">
+              <span>Low importance</span>
+              <span>High importance</span>
+            </div>
+          </div>
+          <div className="explain-box">
+            <h4>How to read this heatmap</h4>
+            <p>
+              The colored overlay shows which parts of the image the model used
+              to make its decision.
+            </p>
+            <ul>
+              <li>
+                <strong>Yellow / Red bright areas</strong> = regions that
+                strongly influenced the prediction
+              </li>
+              <li>
+                <strong>Green</strong> = moderate influence
+              </li>
+              <li>
+                <strong>Dark / purple</strong> = regions mostly ignored by the
+                model
+              </li>
+            </ul>
+          </div>
         </>
       )}
 

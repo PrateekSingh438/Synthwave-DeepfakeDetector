@@ -82,13 +82,13 @@ cd backend
 
 # Create a virtual environment (Optional but recommended)
 python -m venv venv
-# Windows: venv\Scripts\activate
-# Mac/Linux: source venv/bin/activate
+ Windows: venv\Scripts\activate
+ Mac/Linux: source venv/bin/activate
 
-# Install dependencies
+Install dependencies
 pip install -r requirements.txt
 
-# Run the Flask App
+Run the Flask App
 python app.py
 
 
@@ -97,10 +97,10 @@ Open a new terminal, navigate to the frontend directory, and start the React app
 
 cd frontend
 
-# Install Node modules
+Install Node modules
 npm install
 
-# Start the development server
+Start the development server
 npm start
 
 
@@ -129,5 +129,6 @@ file: The image file (jpg, png, jpeg)
   "confidence": 98.45,
   "heatmap_url": "http://localhost:5000/uploads/cam_result.jpg"
 }
+
 
 

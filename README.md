@@ -1,6 +1,4 @@
-﻿# Synthwave-DeepfakeDetecto
- # 🧠 Deepfake Detection with Explainable ML (Grad-CAM)
-
+﻿# Synthwave-DeepfakeDetector
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.0%2B-orange)
 ![Deep Learning](https://img.shields.io/badge/Model-CNN%20%7C%20EfficientNetB0-red)
@@ -11,7 +9,7 @@
 
 ---
 
-## 📸 Project Overview
+##  Project Overview
 
 This project implements a comprehensive **Deepfake Image Detection System** that bridges the gap between high-performance Deep Learning and human interpretability.
 
@@ -26,8 +24,7 @@ Crucially, the project integrates **Grad-CAM (Gradient-weighted Class Activation
 - **⚡ Real-time Feedback:** Instant confidence scores and visual overlays.
 
 ---
-
-## 🖼️ Screenshots
+##  Screenshots
 
 | Upload Interface | Prediction & Heatmap |
 |:----------------:|:--------------------:|
@@ -35,7 +32,7 @@ Crucially, the project integrates **Grad-CAM (Gradient-weighted Class Activation
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 ### **Backend (Model & API)**
 * **Core:** Python
@@ -52,7 +49,7 @@ Crucially, the project integrates **Grad-CAM (Gradient-weighted Class Activation
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```bash
 project-root/
@@ -76,8 +73,7 @@ project-root/
 │
 └── README.md
 
-
-Installation & Run
+## Installation & Run
 1. Backend Setup
 Navigate to the backend directory, install dependencies, and start the server.
 cd backend
@@ -131,3 +127,4 @@ file: The image file (jpg, png, jpeg)
   "confidence": 98.45,
   "heatmap_url": "http://localhost:5000/uploads/cam_result.jpg"
 }
+

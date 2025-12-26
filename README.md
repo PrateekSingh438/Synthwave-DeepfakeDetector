@@ -76,3 +76,58 @@ project-root/
 │
 └── README.md
 
+
+Installation & Run
+1. Backend Setup
+Navigate to the backend directory, install dependencies, and start the server.
+cd backend
+
+# Create a virtual environment (Optional but recommended)
+python -m venv venv
+# Windows: venv\Scripts\activate
+# Mac/Linux: source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Run the Flask App
+python app.py
+
+
+2. Frontend Setup
+Open a new terminal, navigate to the frontend directory, and start the React app.
+
+cd frontend
+
+# Install Node modules
+npm install
+
+# Start the development server
+npm start
+
+
+Understanding Grad-CAM Heatmaps
+This project uses Grad-CAM to make the "Black Box" of the CNN transparent.
+
+🔴 Red/Yellow Areas: High importance. The EfficientNetB0 model relied heavily on these pixels to make its decision.
+
+🔵 Blue/Dark Areas: Low importance. These areas were ignored by the model.
+
+Why is this useful? If a deepfake detector classifies an image as "Fake" but the heatmap highlights the background tree instead of the face, the model might be biased. Grad-CAM helps us verify that the model is looking at facial artifacts (eyes, skin texture, blending boundaries) to make its decision.
+
+
+API Reference
+The backend exposes a simple REST API for integration.
+
+POST /predict
+Uploads an image and returns the classification + visualization.
+
+Request: Multipart/Form-Data
+
+file: The image file (jpg, png, jpeg)
+
+{
+  "prediction": "Real",
+  "confidence": 98.45,
+  "heatmap_url": "http://localhost:5000/uploads/cam_result.jpg"
+}

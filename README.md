@@ -18,10 +18,10 @@ The core of the system is a **Convolutional Neural Network (CNN)** built upon th
 Crucially, the project integrates **Grad-CAM (Gradient-weighted Class Activation Mapping)** to overlay heatmaps on the image, revealing exactly which pixel regions the CNN focused on to classify the image as **Real** or **Deepfake**.
 
 ### ✨ Key Features
-- **🛡️ Advanced CNN Architecture:** Utilizes **EfficientNetB0** (Transfer Learning) for robust feature extraction and binary classification.
-- **👁️ Explainable Machine Learning:** Generates transparent heatmaps to validate model focus (e.g., identifying artifacts in eyes/mouth vs. background noise).
-- **💻 Modern Web Interface:** A sleek React-based UI with drag-and-drop functionality and live previews.
-- **⚡ Real-time Feedback:** Instant confidence scores and visual overlays.
+- ** Advanced CNN Architecture:** Utilizes **EfficientNetB0** (Transfer Learning) for robust feature extraction and binary classification.
+- ** Explainable Machine Learning:** Generates transparent heatmaps to validate model focus (e.g., identifying artifacts in eyes/mouth vs. background noise).
+- ** Modern Web Interface:** A sleek React-based UI with drag-and-drop functionality and live previews.
+- ** Real-time Feedback:** Instant confidence scores and visual overlays.
 
 ---
 ##  Screenshots
@@ -68,12 +68,14 @@ project-root/
 │   ├── src/
 │   │   ├── components/       # UI Components
 │   │   ├── App.js            # Main React logic
-│   │   └── api.js            # Axios configuration
+│   │   └── api.js
+│   │   └── index.js
+│  │   └── App.css.js           
 │   └── package.json          # Node dependencies
 │
 └── README.md
-
-## Installation & Run
+```
+### Installation & Run
 1. Backend Setup
 Navigate to the backend directory, install dependencies, and start the server.
 cd backend
@@ -90,7 +92,7 @@ pip install -r requirements.txt
 python app.py
 
 
-2. Frontend Setup
+### 2. Frontend Setup
 Open a new terminal, navigate to the frontend directory, and start the React app.
 
 cd frontend
@@ -102,7 +104,7 @@ npm install
 npm start
 
 
-Understanding Grad-CAM Heatmaps
+### Understanding Grad-CAM Heatmaps
 This project uses Grad-CAM to make the "Black Box" of the CNN transparent.
 
 🔴 Red/Yellow Areas: High importance. The EfficientNetB0 model relied heavily on these pixels to make its decision.
@@ -112,7 +114,7 @@ This project uses Grad-CAM to make the "Black Box" of the CNN transparent.
 Why is this useful? If a deepfake detector classifies an image as "Fake" but the heatmap highlights the background tree instead of the face, the model might be biased. Grad-CAM helps us verify that the model is looking at facial artifacts (eyes, skin texture, blending boundaries) to make its decision.
 
 
-API Reference
+## API Reference
 The backend exposes a simple REST API for integration.
 
 POST /predict
@@ -127,4 +129,5 @@ file: The image file (jpg, png, jpeg)
   "confidence": 98.45,
   "heatmap_url": "http://localhost:5000/uploads/cam_result.jpg"
 }
+
 
